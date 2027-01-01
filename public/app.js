@@ -68,6 +68,7 @@ function completePlayback() {
   tone = null
   updateDisplay(plan.duration)
   setState('done')
+  window.dispatchEvent(new Event('tone_complete'))
 }
 
 function configure() {
@@ -104,8 +105,12 @@ async function playOrPause() {
       else await current.context.resume()
       if (tone !== current) return
       setState(pausing ? 'paused' : 'playing')
-      if (pausing) updateDisplay(current.elapsed())
-      else animate()
+      if (pausing) {
+        updateDisplay(current.elapsed())
+        window.dispatchEvent(new Event('tone_pause'))
+      } else {
+        animate()
+      }
     } else {
       context = new AudioContext()
       starting = context
@@ -117,6 +122,7 @@ async function playOrPause() {
       starting = null
       setState('playing')
       animate()
+      window.dispatchEvent(new Event('tone_start'))
     }
   } catch {
     if (context ? starting !== context : tone !== current) return
@@ -157,7 +163,10 @@ form.addEventListener('input', configure)
 form.addEventListener('reset', () => setTimeout(configure, 0))
 form.addEventListener('submit', event => event.preventDefault())
 toggle.addEventListener('click', playOrPause)
-$('#rewind').addEventListener('click', resetPlayback)
+$('#rewind').addEventListener('click', () => {
+  resetPlayback()
+  window.dispatchEvent(new Event('tone_reset'))
+})
 volume.addEventListener('input', adjustVolume)
 $('#speaker').addEventListener('click', () => {
   volume.value = Number(volume.value) ? 0 : previousVolume

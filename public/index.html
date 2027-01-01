@@ -8,6 +8,7 @@
   <link rel="icon" href="./mark.svg">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./preferences.js"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -31,6 +32,17 @@
     <button id="guide" aria-haspopup="dialog"><svg><use href="#help"/></svg>使い方</button>
     <button id="theme" aria-label="ダークモードに切り替え"><svg><use href="#moon"/></svg></button>
   </header>
+  <section class="panel consent" id="cookies" aria-labelledby="cookies-title" hidden>
+    <div>
+      <h2 id="cookies-title" tabindex="-1">アクセス解析用の Cookie</h2>
+      <p>利用状況を把握するため、Google アナリティクスで閲覧と再生操作を計測します。拒否してもすべての機能を使えます。<a href="./privacy.html" target="_blank" rel="noopener">詳しく見る</a></p>
+      <p id="choice"></p>
+    </div>
+    <div class="choices">
+      <button type="button" id="decline">拒否する</button>
+      <button type="button" id="accept">許可する</button>
+    </div>
+  </section>
   <main>
     <section class="panel player" aria-label="サイン波プレーヤー">
       <div class="display">
@@ -87,6 +99,11 @@
     <p class="note"><svg><use href="#headphones"/></svg>音量を小さくしてから再生してください。</p>
     <noscript>再生には JavaScript を有効にしてください。</noscript>
   </main>
+  <footer>
+    <a href="./privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>
+    <button type="button" id="preferences" aria-controls="cookies" aria-expanded="false" hidden>Cookie 設定</button>
+    <p id="notice" role="status"></p>
+  </footer>
   <dialog aria-labelledby="guide-title">
     <div class="config-title">
       <h2 id="guide-title">使い方</h2>
