@@ -45,15 +45,32 @@ Node.js 24 で以下を実行します。外部パッケージのインストー
 node --test
 ```
 
+## アクセス解析
+
+プレーヤーは [Google タグ](https://developers.google.com/analytics/devguides/collection/ga4/views?hl=ja) で GA4 を利用します。測定 ID は [public/metrics.js](public/metrics.js) の `G-YSL8Y5KMGZ` です。Firebase SDK やビルド時の環境変数は不要です。
+
+- 計測対象は `https://freq-ladder.web.app` と `https://freq-ladder.firebaseapp.com` のプレーヤーです。ローカル、Hosting プレビュー、その他のドメイン、[プライバシーポリシー](public/privacy.html) では計測しません。独自ドメインを追加する場合は許可リストを見直してください。
+- 初回は「許可する」を選ぶまでタグを読み込みません。選択はオリジンごとにローカルストレージに保存されます。「Cookie 設定」から拒否に切り替えると送信を止め、解析用 Cookie を削除します。
+- ページビューはタグによる自動送信に任せます。ページ URL のクエリとフラグメントを除外し、参照元はオリジンのみを指定します。広告のパーソナライズと Google シグナルはタグ側で無効化しています。
+
+| カスタムイベント | タイミング |
+| --- | --- |
+| `tone_start` | 先頭からの再生開始。途中からの再開を除く |
+| `tone_pause` | 一時停止の成功 |
+| `tone_reset` | 「先頭に戻す」の操作。設定の初期化やページ離脱を除く |
+| `tone_complete` | 終点までの再生完了 |
+
+カスタムイベントに音声や実験条件は含めません。GA4 の拡張計測機能は管理画面側の設定に従うため、不要なフォーム操作などはウェブストリームの設定でオフにしてください。
+
+ローカルでは [Cookie 設定](http://127.0.0.1:8021/#cookies) から画面を確認できます。自動テストは Google タグの読み込みと送信キューを模擬し、GA4 にテストデータを送りません。公開後は許可を選んで再生し、GA4 のリアルタイムレポートで `page_view` と `tone_start` を確認してください。
+
 ## Firebase Hosting への公開
 
-1. [Firebase コンソール](https://console.firebase.google.com/) で Spark プランのプロジェクトを用意し、プロジェクト ID を確認します。
-2. [Firebase CLI](https://firebase.google.com/docs/cli?hl=ja) を用意してログインします。
-3. 次の YOUR_PROJECT_ID を公開先のプロジェクト ID に置き換えて実行します。既存サイトにデプロイすると公開内容が置き換わるので、対象を確認してください。
+[.firebaserc](.firebaserc) の既定プロジェクトは `freq-ladder` です。[Firebase CLI](https://firebase.google.com/docs/cli?hl=ja) に公開権限のあるアカウントでログインし、対象のプロジェクトを確認してからデプロイします。既存サイトにデプロイすると公開内容が置き換わります。
 
 ```sh
 firebase login
-firebase deploy --only hosting --project YOUR_PROJECT_ID
+firebase deploy --only hosting --project freq-ladder
 ```
 
 [firebase.json](firebase.json) で公開先を public/ に設定済みです。firebase init は不要です。公開 URL はデプロイ完了時に表示されます。[Firebase Hosting スタートガイド](https://firebase.google.com/docs/hosting/quickstart?hl=ja) も参照してください。

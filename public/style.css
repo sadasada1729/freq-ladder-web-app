@@ -176,3 +176,31 @@ dialog button { width: 38px }
   h1 { font-size: 19px }
   #guide { font-size: 12px }
 }
+
+/* Privacy links and consent preferences */
+[hidden] { display: none !important }
+a { color: var(--accent); text-underline-offset: 3px }
+footer { margin-top: 8px; color: var(--muted); font-size: 13px; text-align: center }
+footer a, footer button { color: inherit; font-weight: 500; margin: 0 8px; text-decoration: underline }
+footer a:hover, footer button:hover { color: var(--accent) }
+footer p:not(:empty) { margin-top: 6px }
+.consent { display: flex; align-items: center; gap: 22px; padding: 20px 26px; margin-bottom: 18px; font-size: 14px }
+.consent h2 { font-size: 16px; margin-bottom: 4px }
+.consent p { color: var(--muted); line-height: 1.7 }
+#choice:not(:empty) { margin-top: 4px; font-size: 13px }
+.choices { display: flex; gap: 10px }
+.choices button { min-height: 42px; min-width: 96px; color: var(--accent); border: 1px solid var(--accent) }
+.choices button:hover { background: var(--active) }
+.privacy { max-width: 760px }
+.privacy header a { display: inline-flex; gap: 10px; align-items: center; color: var(--text); font-size: 22px; font-weight: bold; text-decoration: none }
+.privacy main { padding: clamp(20px, 5vw, 42px); line-height: 1.9 }
+.privacy h1 { font-size: clamp(19px, 4vw, 26px); letter-spacing: normal }
+.privacy h2 { margin-top: 24px; font-size: 17px }
+.privacy main p, .privacy li { margin-top: 12px }
+.privacy ul { margin: 0; padding-left: 20px }
+.privacy footer { margin-top: 20px }
+@media (max-width: 740px) {
+  .consent { display: block; padding: 16px }
+  .choices { margin-top: 12px }
+  .choices button { flex: 1 }
+}
