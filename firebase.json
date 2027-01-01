@@ -1,0 +1,9 @@
+{
+  "emulators": {
+    "hosting": { "host": "127.0.0.1", "port": 5021 }
+  },
+  "hosting": {
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
+  }
+}
