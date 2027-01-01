@@ -78,10 +78,10 @@ progress::-webkit-progress-bar { background: #354858 }
 progress::-webkit-progress-value { background: #52e3d0; border-radius: 6px }
 progress::-moz-progress-bar { background: #52e3d0; border-radius: 6px }
 .controls { gap: 12px; padding: 22px 32px }
-#toggle, #halt { height: 50px; border-radius: 12px }
+#toggle, #rewind { height: 50px; border-radius: 12px }
 #toggle { background: #008578; color: white; width: 152px; font-size: 17px; letter-spacing: .04em; gap: 10px }
 #toggle svg { width: 20px; height: 20px }
-#halt { width: 52px; background: var(--quiet); color: var(--muted); font-size: 16px }
+#rewind { width: 140px; background: var(--quiet); color: var(--muted); font-size: 15px }
 .volume { margin-left: auto; gap: 12px; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 500 }
 #speaker { width: 32px; font-size: 17px }
 #volume { width: 168px; cursor: pointer; height: 36px; appearance: none; background: linear-gradient(to right, var(--accent) var(--volume), var(--track) var(--volume)) no-repeat center / 100% 5px }
@@ -118,7 +118,7 @@ dialog button { width: 38px }
 @media (hover: hover) {
   button:enabled:hover { color: var(--accent) }
   #toggle:enabled:hover { background: #006f66 }
-  #halt:enabled:hover, .direction label:has(:enabled):hover, .number button:enabled:hover { background: var(--active); color: var(--accent) }
+  #rewind:enabled:hover, .direction label:has(:enabled):hover, .number button:enabled:hover { background: var(--active); color: var(--accent) }
 }
 @media (max-width: 850px) {
   .config, .controls { padding-inline: 24px }
@@ -139,8 +139,8 @@ dialog button { width: 38px }
   .readout { gap: 8px; font-size: 25px; margin: 12px 0 26px }
   .controls { padding-block: 17px; gap: 8px }
   #toggle { width: 122px; font-size: 15px; gap: 6px }
-  #halt, #toggle { height: 46px }
-  #halt { width: 46px }
+  #rewind, #toggle { height: 46px }
+  #rewind { width: 120px; font-size: 14px; gap: 5px }
   #volume { width: 21vw }
   .volume { gap: 6px; font-size: 13px }
   #percent { min-width: 36px }
@@ -158,10 +158,10 @@ dialog button { width: 38px }
   .step, .time { gap: 5px; font-size: 12px }
   .timeline strong { font-size: 14px }
   .config, .controls { padding-inline: 16px }
-  #toggle { width: 106px; font-size: 14px }
-  #halt { width: 42px }
-  #speaker { width: 25px }
-  #volume { width: 18vw }
+  .controls { flex-wrap: wrap; padding-block: 14px 8px }
+  #toggle, #rewind { flex: 1; font-size: 14px }
+  .volume { width: 100%; gap: 10px }
+  #volume { flex: 1 }
   h2 { font-size: 17px }
   .fields { gap: 14px 10px }
   .fields label { font-size: 13px; margin-bottom: 6px }
@@ -172,7 +172,6 @@ dialog button { width: 38px }
 @media (max-width: 370px) {
   .config, .controls { padding-inline: 10px }
   .number button { flex-basis: 25px }
-  #percent { display: none }
   .note { font-size: 12px; gap: 4px }
   h1 { font-size: 19px }
   #guide { font-size: 12px }

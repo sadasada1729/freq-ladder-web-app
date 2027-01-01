@@ -22,7 +22,7 @@ function setState(state) {
   $('.status').textContent = labels[state]
   $('.status').dataset.state = state
   $('fieldset').disabled = Boolean(tone || starting)
-  $('#halt').disabled = state === 'idle'
+  $('#rewind').disabled = state === 'idle'
   toggle.disabled = !plan || Boolean(starting)
   $('#toggle span').textContent = playing ? '一時停止' : state === 'paused' ? '再開' : '再生'
   $('#toggle use').setAttribute('href', playing ? '#pause' : '#play')
@@ -50,17 +50,24 @@ function animate() {
   frame = requestAnimationFrame(animate)
 }
 
-function finish(completed = false) {
+function resetPlayback() {
   cancelAnimationFrame(frame)
   starting?.close()
   starting = null
-  if (completed) tone.context.close()
-  else tone?.stop()
+  tone?.stop()
   tone = null
   phase = 0
   drawWave(canvas, phase)
-  updateDisplay(completed ? plan.duration : 0)
-  setState(completed ? 'done' : 'idle')
+  updateDisplay(0)
+  setState('idle')
+}
+
+function completePlayback() {
+  cancelAnimationFrame(frame)
+  tone.context.close()
+  tone = null
+  updateDisplay(plan.duration)
+  setState('done')
 }
 
 function configure() {
@@ -97,7 +104,8 @@ async function playOrPause() {
       else await current.context.resume()
       if (tone !== current) return
       setState(pausing ? 'paused' : 'playing')
-      if (!pausing) animate()
+      if (pausing) updateDisplay(current.elapsed())
+      else animate()
     } else {
       context = new AudioContext()
       starting = context
@@ -105,14 +113,14 @@ async function playOrPause() {
       await context.resume()
       if (starting !== context) return
       updateDisplay()
-      tone = startTone(context, plan, Number(volume.value), () => finish(true))
+      tone = startTone(context, plan, Number(volume.value), completePlayback)
       starting = null
       setState('playing')
       animate()
     }
   } catch {
     if (context ? starting !== context : tone !== current) return
-    finish()
+    resetPlayback()
     error.textContent = '再生できませんでした。ブラウザの音声設定をご確認ください。'
   }
 }
@@ -149,7 +157,7 @@ form.addEventListener('input', configure)
 form.addEventListener('reset', () => setTimeout(configure, 0))
 form.addEventListener('submit', event => event.preventDefault())
 toggle.addEventListener('click', playOrPause)
-$('#halt').addEventListener('click', () => finish())
+$('#rewind').addEventListener('click', resetPlayback)
 volume.addEventListener('input', adjustVolume)
 $('#speaker').addEventListener('click', () => {
   volume.value = Number(volume.value) ? 0 : previousVolume
@@ -162,7 +170,7 @@ $('#theme').addEventListener('click', () => {
   $('#theme use').setAttribute('href', dark ? '#sun' : '#moon')
   $('#theme').setAttribute('aria-label', (dark ? 'ライト' : 'ダーク') + 'モードに切り替え')
 })
-window.addEventListener('pagehide', () => finish())
+window.addEventListener('pagehide', resetPlayback)
 new ResizeObserver(() => drawWave(canvas, phase)).observe(canvas)
 adjustVolume()
 configure()
