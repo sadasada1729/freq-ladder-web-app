@@ -1,6 +1,19 @@
 # Freq Ladder
 
+**[プレーヤーを開く](https://freq-ladder.web.app/)** · [Cookie 設定](https://freq-ladder.web.app/#cookies) · [プライバシーポリシー](https://freq-ladder.web.app/privacy.html)
+
 サイン波の周波数を、指定した時間ごとに段階的に上げ下げする静的 Web アプリです。音声はブラウザ内で Web Audio API を使って生成します。音声ファイルの転送、バックエンド、ビルドは不要です。
+
+## 公開先とドキュメント
+
+| 項目 | リンク |
+| --- | --- |
+| 本番 URL | [https://freq-ladder.web.app/](https://freq-ladder.web.app/) |
+| 同じサイトの別 URL | [https://freq-ladder.firebaseapp.com/](https://freq-ladder.firebaseapp.com/) |
+| 設計 | [システム構成図・再生処理・データの流れ](docs/architecture.md) |
+| セキュリティ | [公開範囲・API・機密情報の確認結果](docs/security.md) |
+
+どちらの URL でも同じプレーヤーを利用できます。Cookie の選択はドメインごとに保存されるため、共有には本番 URL を推奨します。
 
 ## 使い方
 
@@ -73,7 +86,7 @@ firebase login
 firebase deploy --only hosting --project freq-ladder
 ```
 
-[firebase.json](firebase.json) で公開先を public/ に設定済みです。firebase init は不要です。公開 URL はデプロイ完了時に表示されます。[Firebase Hosting スタートガイド](https://firebase.google.com/docs/hosting/quickstart?hl=ja) も参照してください。
+[firebase.json](firebase.json) で公開ディレクトリを [public/](public/) に設定済みです。`firebase init` は不要です。README と `docs/` だけの変更では再デプロイは不要です。[Firebase Hosting スタートガイド](https://firebase.google.com/docs/hosting/quickstart?hl=ja) も参照してください。
 
 無料のストレージは 10 GB です。転送量は [Firebase 料金表](https://firebase.google.com/pricing) で 360 MB/日、[Hosting の使用量と割り当て](https://firebase.google.com/docs/hosting/usage-quotas-pricing) で 10 GB/月と表記されています。利用状況は Firebase コンソールの Hosting で確認できます。
 
